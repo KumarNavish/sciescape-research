@@ -663,6 +663,46 @@ footer p {
 footer p a {
   text-decoration:none;
 }
+.footer-meta {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.grant-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  width:fit-content;
+  padding:5px 10px;
+  border:1px solid rgba(199,214,199,.18);
+  border-radius:999px;
+  background:rgba(255,255,255,.03);
+  text-decoration:none;
+  color:var(--mint);
+  font-size:10px;
+  letter-spacing:.04em;
+  transition:border-color .2s ease,background-color .2s ease,color .2s ease;
+}
+.grant-badge:hover,
+.grant-badge:focus-visible {
+  border-color:rgba(199,214,199,.42);
+  background:rgba(255,255,255,.06);
+  color:var(--cream);
+}
+.grant-badge-label {
+  color:var(--sage);
+}
+.grant-badge img {
+  display:block;
+  height:13px;
+  width:auto;
+}
+.grant-badge-program {
+  color:var(--mint);
+  font-weight:500;
+  padding-left:6px;
+  border-left:1px solid rgba(199,214,199,.22);
+}
 footer nav {
   display:flex;
   gap:25px;
@@ -1185,10 +1225,21 @@ footer nav a {
   footer>.wordmark {
     font-size:25px;
   }
-  footer>p {
+  footer .footer-meta {
     margin-left:auto;
-    font-size:9px;
+    align-items:flex-end;
     text-align:right;
+  }
+  footer .footer-meta p {
+    font-size:9px;
+  }
+  .grant-badge {
+    font-size:9px;
+    padding:4px 8px;
+    gap:6px;
+  }
+  .grant-badge img {
+    height:11px;
   }
   footer nav {
     width:100%;

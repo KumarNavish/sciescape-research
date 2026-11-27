@@ -9,3 +9,5 @@ Suggested credit: **Sciescape / Navish Kumar, 2026. Generated with Qwen-Image, C
 Please identify these images as generated and distinguish a reused image from a working interactive environment. No third-party model weights, identifiable-person portraits, private recordings or licensed avatar assets are included.
 
 Documentation is CC BY 4.0. Code is Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). Upstream generators retain their own licences and attribution listed in [EVIDENCE.md](EVIDENCE.md).
+
+`assets/cartesia-logo.svg` is the trademarked Cartesia brand mark displayed solely to acknowledge support from the Cartesia Startups Grant Program; it is not covered by CC BY 4.0 or Apache-2.0.
