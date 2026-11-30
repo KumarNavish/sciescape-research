@@ -12,6 +12,8 @@ Imagine a place, step inside, and learn with a lifelike guide who understands th
 
 **[Watch the research film →](https://kumarnavish.github.io/sciescape-research/#film)**
 
+**[Launch the live ZeroGPU 3D lab →](https://huggingface.co/spaces/Navish/sciescape-world-benchmark)**
+
 An 84-second, 1080p film presents the original panoramas and a recorded 3D baseline, alongside the ambition for coherent worlds and an embodied conversation. It includes an original ambient score, captions and a timed transcript. It does not claim a complete live journey. Playback starts only when requested.
 
 ### What exists
