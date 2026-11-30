@@ -2067,19 +2067,19 @@ footer nav a {
   cursor:pointer;
   transition:opacity .2s;
 }
-.rig-node:hover circle {
+.rig-node:hover rect {
   fill:rgba(231,195,148,.22);
 }
-.rig-node.is-selected circle {
+.rig-node.is-selected rect {
   fill:rgba(231,195,148,.26);
-  stroke-width:2.5;
+  stroke-width:2.2;
 }
 .rig-node:focus-visible {
   outline:none;
 }
-.rig-node:focus-visible circle {
+.rig-node:focus-visible rect {
   stroke:var(--cream);
-  stroke-width:2.5;
+  stroke-width:2.2;
 }
 
 .tear-audit-card {
