@@ -90,24 +90,165 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', () => film?.pause());
 
-// Cover changes are deliberate. No slideshow or background render loop.
+// Cover changes are deliberate with silky crossfade. No slideshow or background render loop.
+const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
 const switcher = document.querySelector('.scene-switcher');
+const heroImg = document.querySelector('#hero-image');
+const heroImgNext = document.querySelector('#hero-image-next');
+let heroCrossfadeTimer = 0;
+
 if (switcher) switcher.hidden = false;
 document.querySelectorAll('[data-cover]').forEach(button => {
   button.addEventListener('click', () => {
     const id = button.dataset.cover;
     const world = worlds[id];
-    const hero = document.querySelector('#hero-image');
-    hero.src = imagePath(id);
-    hero.alt = world.alt;
+    const nextSrc = imagePath(id);
+    if (heroImgNext && !prefersReducedMotion) {
+      clearTimeout(heroCrossfadeTimer);
+      heroImgNext.classList.remove('is-active');
+      heroImgNext.src = nextSrc;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => heroImgNext.classList.add('is-active'));
+      });
+      heroCrossfadeTimer = window.setTimeout(() => {
+        heroImg.src = nextSrc;
+        heroImg.alt = world.alt;
+        heroImgNext.classList.remove('is-active');
+      }, 960);
+    } else {
+      heroImg.src = nextSrc;
+      heroImg.alt = world.alt;
+    }
     document.querySelector('#hero-title').textContent = world.title;
     document.querySelector('#hero-number').textContent = `World ${world.index} / 05`;
     const enter = document.querySelector('#hero-enter');
     enter.dataset.world = id;
-    enter.href = imagePath(id);
+    enter.href = nextSrc;
     document.querySelectorAll('[data-cover]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   });
 });
+
+// ================= CINEMATIC FILM PLAY CREST =================
+const filmCrest = document.querySelector('#film-play-crest');
+if (film && filmCrest) {
+  const hideCrest = () => filmCrest.classList.add('is-hidden');
+  const showCrest = () => { if (film.currentTime === 0 || film.ended) filmCrest.classList.remove('is-hidden'); };
+  filmCrest.addEventListener('click', () => {
+    hideCrest();
+    film.play().catch(() => {});
+  });
+  film.addEventListener('play', hideCrest);
+  film.addEventListener('ended', showCrest);
+}
+
+// ================= READING PROGRESS, FLOATING NAV & VISION PARALLAX =================
+const scrollBar = document.querySelector('#scroll-progress');
+const floatingNav = document.querySelector('#floating-nav');
+const heroEl = document.querySelector('#top');
+const visionImg = document.querySelector('.vision-image img');
+const navSections = ['film', 'worlds', 'proof', 'state'].map(id => document.getElementById(id)).filter(Boolean);
+let scrollTicking = false;
+
+function onScrollUpdate() {
+  scrollTicking = false;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+  if (scrollBar) scrollBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+
+  if (floatingNav && heroEl) {
+    const pastHero = window.scrollY > heroEl.offsetHeight * 0.65;
+    floatingNav.hidden = false;
+    floatingNav.classList.toggle('is-visible', pastHero);
+    let currentId = '';
+    const marker = window.scrollY + window.innerHeight * 0.35;
+    for (const sec of navSections) {
+      if (sec.offsetTop <= marker) currentId = sec.id;
+    }
+    floatingNav.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.classList.toggle('is-current', a.getAttribute('href') === `#${currentId}`);
+    });
+  }
+
+  if (visionImg && !prefersReducedMotion) {
+    const rect = visionImg.parentElement.getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < window.innerHeight) {
+      const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+      const offset = (progress - 0.5) * 44;
+      visionImg.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.06)`;
+    }
+  }
+}
+
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    scrollTicking = true;
+    requestAnimationFrame(onScrollUpdate);
+  }
+}, { passive: true });
+onScrollUpdate();
+
+// ================= POINTER-REACTIVE WORLD PORTAL SHEEN =================
+document.querySelectorAll('.world-card').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
+    card.style.setProperty('--my', `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
+  }, { passive: true });
+});
+
+// ================= CHOREOGRAPHED SCROLL REVEAL & METRIC COUNT-UP =================
+if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+  const revealTargets = document.querySelectorAll(
+    '.section-heading, .film-stage, .evidence-cell, .world-card, .proof-panel, .prompt-card, .state-stage, .vision-opening, .vision-chapters article, .research-state article, .invitation'
+  );
+  document.documentElement.classList.add('has-reveal');
+  revealTargets.forEach((el, idx) => {
+    el.setAttribute('data-reveal', '');
+    if (el.matches('.evidence-cell, .world-card, .prompt-card, .vision-chapters article, .research-state article')) {
+      el.style.setProperty('--d', `${(idx % 6) * 55}ms`);
+    }
+  });
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.01, rootMargin: '0px 0px -16px 0px' });
+  revealTargets.forEach(el => revealObs.observe(el));
+
+  // One-shot silky count-up for the 4 headline evidence metrics
+  const strip = document.querySelector('.evidence-strip');
+  if (strip) {
+    const metricSpecs = [
+      { prefix: '~', end: 100, decimals: 0, suffix: ' <span>s</span>' },
+      { prefix: '<', end: 0.7, decimals: 1, suffix: ' <span>%</span>' },
+      { prefix: '', end: 0.37, decimals: 2, suffix: ' <span>cm</span>' },
+      { prefix: '', end: 573, decimals: 0, suffix: '' },
+    ];
+    const countObs = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      countObs.disconnect();
+      const els = strip.querySelectorAll('.evidence-value');
+      const t0 = performance.now();
+      const dur = 880;
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        els.forEach((el, i) => {
+          const m = metricSpecs[i];
+          if (!m) return;
+          const val = (m.end * ease).toFixed(m.decimals);
+          el.innerHTML = `${m.prefix}${val}${m.suffix}`;
+        });
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.3 });
+    countObs.observe(strip);
+  }
+}
 
 // ================= INTERACTIVE SHARED WORLD-STATE WALKTHROUGH =================
 const stateConfig = {
@@ -374,6 +515,26 @@ async function selectWorld(id) {
     updateViewerHud(viewer.getView());
     dialog.classList.add('ready');
     status.textContent = '';
+
+    // One-shot 3.4s serene arrival glide (+16 deg ease-out), cancels instantly on user drag/key
+    if (!prefersReducedMotion) {
+      const startYaw = world.yaw;
+      const startT = performance.now();
+      const glideDur = 3400;
+      let cancelled = false;
+      const stopGlide = () => { cancelled = true; };
+      canvas.addEventListener('pointerdown', stopGlide, { once: true });
+      canvas.addEventListener('keydown', stopGlide, { once: true });
+      const stepGlide = now => {
+        if (cancelled || version !== loadVersion || !dialog.open || !viewer) return;
+        const p = Math.min(1, (now - startT) / glideDur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const cur = viewer.getView();
+        viewer.setView({ yaw: startYaw + 16 * ease, pitch: cur.pitch, fov: cur.fov });
+        if (p < 1) requestAnimationFrame(stepGlide);
+      };
+      requestAnimationFrame(stepGlide);
+    }
   } catch {
     if (version === loadVersion) showFallback();
   }
@@ -514,9 +675,12 @@ function initProofLab(data) {
   if (promptGrid && detailBox) {
     const cases = data.heldout_cold_generation.cases;
     const byId = Object.fromEntries(cases.map(c => [c.id, c]));
+    let activeCase = cases[0];
+    const copyShaBtn = document.querySelector('#copy-sha-btn');
 
     const renderPromptDetail = id => {
       const c = byId[id] || cases[0];
+      activeCase = c;
       const isFail = c.status === 'fail';
       detailBox.classList.toggle('is-fail', isFail);
       promptGrid.querySelectorAll('.prompt-card').forEach(btn => {
@@ -550,7 +714,21 @@ function initProofLab(data) {
       lines.push(`prompt_sha256            : ${c.prompt_sha256}`);
       lines.push(`master_jpg_sha256        : ${c.master_image.sha256}`);
       detailLog.textContent = lines.join('\n');
+      if (copyShaBtn) copyShaBtn.textContent = 'Copy SHA-256';
     };
+
+    if (copyShaBtn) {
+      copyShaBtn.addEventListener('click', async () => {
+        const snippet = `${activeCase.id} | prompt_sha256=${activeCase.prompt_sha256} | master_jpg_sha256=${activeCase.master_image.sha256}`;
+        try {
+          await navigator.clipboard.writeText(snippet);
+          copyShaBtn.textContent = 'Copied SHA-256 ✓';
+          window.setTimeout(() => { copyShaBtn.textContent = 'Copy SHA-256'; }, 2000);
+        } catch {
+          copyShaBtn.textContent = activeCase.master_image.sha256.slice(0, 12);
+        }
+      });
+    }
 
     promptGrid.querySelectorAll('.prompt-card').forEach(btn => {
       btn.addEventListener('click', () => renderPromptDetail(btn.dataset.promptId));
@@ -616,6 +794,54 @@ function initProofLab(data) {
       });
     });
     selectTearView('Left 2 m / 180°');
+
+    // Interactive "Replay 11.5 s Fill Sweep" animation
+    const sweepBtn = document.querySelector('#tear-sweep-btn');
+    const sweepReadout = document.querySelector('#tear-sweep-readout');
+    if (sweepBtn && sweepReadout) {
+      let sweeping = false;
+      sweepBtn.addEventListener('click', () => {
+        if (sweeping) return;
+        sweeping = true;
+        const rows = [...tearRows];
+        const origAfterWidths = rows.map(r => r.querySelector('.track-after').style.width);
+        const beforeWidths = rows.map(r => r.querySelector('.track-before').style.width);
+        sweepReadout.hidden = false;
+        sweepReadout.innerHTML = 'Primary panorama only: <strong>27,250 uncovered px</strong> (worst view 5.96%) — starting 11.54 s additive Big-LaMa + MoGe fill…';
+
+        // Jump after-bars to match before-bars, then contract smoothly to final <0.7% widths
+        rows.forEach((r, i) => {
+          const aft = r.querySelector('.track-after');
+          aft.style.transition = 'none';
+          aft.style.width = beforeWidths[i];
+        });
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            rows.forEach((r, i) => {
+              const aft = r.querySelector('.track-after');
+              aft.style.transition = 'width 1.45s cubic-bezier(.22,1,.36,1)';
+              aft.style.width = origAfterWidths[i];
+            });
+            const t0 = performance.now();
+            const dur = 1450;
+            const tick = now => {
+              const p = Math.min(1, (now - t0) / dur);
+              const ease = 1 - Math.pow(1 - p, 3);
+              const px = Math.round(27250 - (27250 - 2382) * ease);
+              const worst = (5.958 - (5.958 - 0.680) * ease).toFixed(2);
+              const pctClosed = (91.3 * ease).toFixed(1);
+              sweepReadout.innerHTML = `Fill sweep: <strong>${px.toLocaleString()} px</strong> remaining · all-20 max <strong>${worst}%</strong> · <strong>−${pctClosed}%</strong> tears closed · <strong>0</strong> primary px altered`;
+              if (p < 1) {
+                requestAnimationFrame(tick);
+              } else {
+                sweeping = false;
+              }
+            };
+            requestAnimationFrame(tick);
+          });
+        });
+      });
+    }
   }
 }
 

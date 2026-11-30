@@ -17,9 +17,22 @@
   <script src="app.js" type="module"></script>
 </head>
 <body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <nav class="floating-nav" id="floating-nav" aria-label="Quick navigation" hidden>
+    <a class="wordmark" href="#top" aria-label="Sciescape top">sciescape<span aria-hidden="true">.</span></a>
+    <div class="floating-nav-links">
+      <a href="#film">Film</a>
+      <a href="#worlds">Worlds</a>
+      <a href="#proof">Nov 28 proof</a>
+      <a href="#state">Shared state</a>
+      <a href="https://huggingface.co/spaces/Navish/sciescape-world-benchmark" target="_blank" rel="noopener">Live GPU lab ↗</a>
+    </div>
+  </nav>
   <a class="skip-link" href="#worlds">Skip to the worlds</a>
   <header class="hero" id="top">
     <img class="hero-image" id="hero-image" src="assets/bamboo.png" width="1920" height="960" fetchpriority="high" alt="Mist between tall bamboo trees, rain on stone steps, and a small wooden shelter.">
+    <img class="hero-image hero-image-fade" id="hero-image-next" src="assets/bamboo.png" width="1920" height="960" aria-hidden="true" alt="">
     <div class="hero-shade" aria-hidden="true"></div>
     <nav class="topbar" aria-label="Main navigation">
       <a class="wordmark" href="#top" aria-label="Sciescape home">sciescape<span aria-hidden="true">.</span></a>
@@ -62,11 +75,17 @@
         <div class="section-aside"><p>The places, the measured progress, and the open problem driving Sciescape.</p></div>
       </div>
       <figure class="film-frame">
-        <video id="research-film" controls playsinline preload="none" poster="assets/film-poster.jpg" width="1920" height="1080" aria-labelledby="film-title" aria-describedby="film-note">
-          <source src="assets/sciescape-film.mp4" type="video/mp4">
-          <track kind="captions" src="assets/film-captions.vtt" srclang="en" label="English">
-          <p>Your browser cannot play this film. <a href="assets/sciescape-film.mp4">Open the MP4</a> or <a href="assets/film-captions.vtt">read the timed transcript</a>.</p>
-        </video>
+        <div class="film-stage" id="film-stage">
+          <video id="research-film" controls playsinline preload="none" poster="assets/film-poster.jpg" width="1920" height="1080" aria-labelledby="film-title" aria-describedby="film-note">
+            <source src="assets/sciescape-film.mp4" type="video/mp4">
+            <track kind="captions" src="assets/film-captions.vtt" srclang="en" label="English">
+            <p>Your browser cannot play this film. <a href="assets/sciescape-film.mp4">Open the MP4</a> or <a href="assets/film-captions.vtt">read the timed transcript</a>.</p>
+          </video>
+          <button type="button" class="film-play-crest" id="film-play-crest" aria-label="Play the 84-second Sciescape research film">
+            <span class="crest-ring" aria-hidden="true"><span class="crest-tri"></span></span>
+            <span class="crest-label">Play 84s Film <em>· Original Score</em></span>
+          </button>
+        </div>
         <figcaption class="film-caption">
           <p id="film-note">Original panoramas and recorded prototype outputs. A complete live journey remains the research goal.</p>
           <a href="assets/sciescape-film.mp4">Open the film <span aria-hidden="true">↗</span></a>
@@ -263,7 +282,10 @@
               <p class="eyebrow" id="detail-eyebrow">REQUEST-1 · SUPPORTED-FOOTPRINT · DERIVED CACHE HITS: 0</p>
               <h4 id="detail-title">Monastery cloister — 108.33 s cold to first walkable stereo frame</h4>
             </div>
-            <span class="detail-pill" id="detail-pill">10-min emulated WebXR visit: 617.2 s ✓</span>
+            <div class="detail-actions">
+              <span class="detail-pill" id="detail-pill">10-min emulated WebXR visit: 617.2 s ✓</span>
+              <button type="button" class="copy-sha-btn" id="copy-sha-btn">Copy SHA-256</button>
+            </div>
           </div>
           <p class="detail-note" id="detail-note">Clock scope: One VM from literal request to first observed stereo frame, qualified by the first walk (preinstalled weights, fresh model processes). Thumbnails above are the actual Apache-2.0 FLUX.2-klein-4B first-picture outputs generated in stage 1.</p>
           <pre class="state-log detail-log" id="detail-log">stage_01_text_to_picture :  14.084 s  (FLUX.2-klein-4B, Apache-2.0, seed 20261124)
@@ -347,11 +369,15 @@ master_jpg_sha256        : 35349a6f128d…  (full hash in evidence/w2w-nov28.jso
           </div>
 
           <div class="tear-bars-box">
-            <div class="tear-bars-legend">
-              <span><i class="bar-before"></i>Before fill (primary panorama)</span>
-              <span><i class="bar-after"></i>After 11.5 s Big-LaMa + MoGe fill</span>
-              <span class="threshold-label">┆ 0.7% ceiling</span>
+            <div class="tear-bars-toolbar">
+              <div class="tear-bars-legend">
+                <span><i class="bar-before"></i>Before fill (primary panorama)</span>
+                <span><i class="bar-after"></i>After 11.5 s Big-LaMa + MoGe fill</span>
+                <span class="threshold-label">┆ 0.7% ceiling</span>
+              </div>
+              <button type="button" class="sweep-btn" id="tear-sweep-btn">▷ Replay 11.5 s Fill Sweep</button>
             </div>
+            <div class="sweep-readout" id="tear-sweep-readout" hidden aria-live="polite"></div>
             <div class="tear-bar-list" id="tear-bar-list">
               <!-- Populated & interactive via app.js; clean static fallback rendered below -->
               <button type="button" class="tear-row is-active" data-view="Left 2 m / 180°">
