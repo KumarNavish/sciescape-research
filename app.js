@@ -418,3 +418,210 @@ if (dialog && typeof dialog.showModal === 'function') {
     viewer.setView(view);
   }));
 }
+
+// ================= NOV 28 VERIFIABLE PROOF LAB (#proof) =================
+const fallbackNov28 = {
+  heldout_cold_generation: {
+    clock_scope: 'One VM from literal request to first observed stereo frame, qualified by the first walk. Preinstalled weights and fresh model processes.',
+    cases: [
+      {
+        id: 'request-1', title: 'Monastery cloister', status: 'pass', footprint_state: 'supported-footprint',
+        prompt: 'A sunny monastery cloister with stone arches and a well in the middle.',
+        prompt_sha256: '981551c1868790204edfcbd2d7b5ff9848d78b26d03399416484756fe9afb23b',
+        first_walkable_seconds: 108.33, rgbd_ready_seconds: 84.99, long_visit_seconds: 617.23,
+        stages_seconds: { text_to_picture: 14.084, panorama: 57.901, rgbd_depth_fusion: 10.927, floor_support_gate: 2.923, browser_load_and_first_walk: 22.5 },
+        clear_floor_rectangle_m: { width: 3.2, depth: 10.6, area_m2: 33.92 },
+        depth_fit_disagreement: 0.0193,
+        master_image: { sha256: '35349a6f128d', generator: 'black-forest-labs/FLUX.2-klein-4B' },
+      },
+      {
+        id: 'request-2', title: 'Japanese temple garden', status: 'pass', footprint_state: 'supported-footprint',
+        prompt: 'A Japanese temple garden with raked gravel and old pine trees.',
+        prompt_sha256: '9253fe2bdd504159fb97e2f5bdf91ef9cd1bd858a04d013b99a0a4971e5438dc',
+        first_walkable_seconds: 100.18, rgbd_ready_seconds: 83.05, long_visit_seconds: 613.69,
+        stages_seconds: { text_to_picture: 13.083, panorama: 57.272, rgbd_depth_fusion: 10.229, floor_support_gate: 2.892, browser_load_and_first_walk: 16.7 },
+        clear_floor_rectangle_m: { width: 5.4, depth: 10.4, area_m2: 56.16 },
+        depth_fit_disagreement: 0.0258,
+        master_image: { sha256: 'f154a926051e', generator: 'black-forest-labs/FLUX.2-klein-4B' },
+      },
+      {
+        id: 'request-3', title: 'Mediterranean town square', status: 'pass', footprint_state: 'supported-footprint',
+        prompt: 'A small Mediterranean town square with pastel houses and a fountain.',
+        prompt_sha256: '456afacb440ff8b32251f2ef893df57548e0f2144930ae591568ad384b65fb5c',
+        first_walkable_seconds: 101.18, rgbd_ready_seconds: 83.81, long_visit_seconds: 614.15,
+        stages_seconds: { text_to_picture: 13.159, panorama: 57.497, rgbd_depth_fusion: 10.664, floor_support_gate: 2.717, browser_load_and_first_walk: 17.14 },
+        clear_floor_rectangle_m: { width: 4.6, depth: 9.4, area_m2: 43.24 },
+        depth_fit_disagreement: 0.0209,
+        master_image: { sha256: '47b3d7b549f2', generator: 'black-forest-labs/FLUX.2-klein-4B' },
+      },
+      {
+        id: 'request-4', title: 'Tropical glasshouse', status: 'fail', footprint_state: 'nonplanar-footprint',
+        prompt: 'A large glasshouse full of tropical plants with a tiled floor.',
+        prompt_sha256: '959deacb10f71c682fdb107293af62b48d57bf07605cac1fad538fdcd158bebe',
+        first_walkable_seconds: null, rgbd_ready_seconds: 83.93, long_visit_seconds: null,
+        stages_seconds: { text_to_picture: 13.088, panorama: 57.903, rgbd_depth_fusion: 10.477, floor_support_gate: 2.706, browser_load_and_first_walk: null },
+        clear_floor_rectangle_m: { width: 2.0, depth: 14.4, area_m2: 28.8 },
+        depth_fit_disagreement: 0.0431,
+        failure_reason: 'Narrow 2.0 m tiled walkway bounded by overhanging potted tropical foliage; automated floor-support check rejected the non-planar surface rather than fabricating a walkable 3.4 × 5.6 m room.',
+        master_image: { sha256: '7fd04d0974af', generator: 'black-forest-labs/FLUX.2-klein-4B' },
+      },
+      {
+        id: 'request-5', title: 'University library hall', status: 'fail', footprint_state: 'obstructed-footprint',
+        prompt: 'An old university library hall with tall wooden bookcases.',
+        prompt_sha256: '0f252369c39fb57f61f68a63c401bb38c4e43c9d9fd12352c4b41bd850c57fb1',
+        first_walkable_seconds: null, rgbd_ready_seconds: 84.15, long_visit_seconds: null,
+        stages_seconds: { text_to_picture: 13.2, panorama: 57.7, rgbd_depth_fusion: 10.799, floor_support_gate: 2.62, browser_load_and_first_walk: null },
+        clear_floor_rectangle_m: { width: 2.6, depth: 13.8, area_m2: 35.88 },
+        depth_fit_disagreement: 0.0294,
+        failure_reason: 'Narrow 2.6 m aisle boxed in by tall wooden bookcases on both sides; stepping ±2 m sideways intersects solid shelving, so the automated floor gate rejected the obstructed footprint.',
+        master_image: { sha256: 'bfec4b92be93', generator: 'black-forest-labs/FLUX.2-klein-4B' },
+      },
+      {
+        id: 'request-6', title: 'Alpine farmyard', status: 'pass', footprint_state: 'supported-footprint',
+        prompt: 'An Alpine farmyard with a wooden barn and a stone water trough.',
+        prompt_sha256: '48ea38b2798867019d2063e5c7c777e208b8d094417f70b84e8e38fb6d1564a1',
+        first_walkable_seconds: 100.23, rgbd_ready_seconds: 82.95, long_visit_seconds: 613.88,
+        stages_seconds: { text_to_picture: 13.228, panorama: 57.284, rgbd_depth_fusion: 10.091, floor_support_gate: 2.848, browser_load_and_first_walk: 16.78 },
+        clear_floor_rectangle_m: { width: 10.2, depth: 7.2, area_m2: 73.44 },
+        depth_fit_disagreement: 0.0177,
+        master_image: { sha256: '423b125ef1be', generator: 'black-forest-labs/FLUX.2-klein-4B' },
+      },
+    ],
+  },
+  outdoor_disocclusion_fill: {
+    views: [
+      { view: 'Left 2 m / 180°', pixels: 112896, before_uncovered_pixels: 6726, before_uncovered_pct: 5.958, after_uncovered_pixels: 669, after_uncovered_pct: 0.593, reduction_pct: 90.1, primary_pixels_changed: 0 },
+      { view: 'Behind 2 m / 180°', pixels: 112896, before_uncovered_pixels: 4843, before_uncovered_pct: 4.29, after_uncovered_pixels: 768, after_uncovered_pct: 0.68, reduction_pct: 84.1, primary_pixels_changed: 0 },
+      { view: 'Right 2 m / 000°', pixels: 112896, before_uncovered_pixels: 3827, before_uncovered_pct: 3.39, after_uncovered_pixels: 266, after_uncovered_pct: 0.236, reduction_pct: 93.0, primary_pixels_changed: 0 },
+      { view: 'Ahead 2 m / 180°', pixels: 112896, before_uncovered_pixels: 2889, before_uncovered_pct: 2.559, after_uncovered_pixels: 15, after_uncovered_pct: 0.013, reduction_pct: 99.5, primary_pixels_changed: 0 },
+      { view: 'Right 2 m / 180°', pixels: 112896, before_uncovered_pixels: 2665, before_uncovered_pct: 2.361, after_uncovered_pixels: 273, after_uncovered_pct: 0.242, reduction_pct: 89.8, primary_pixels_changed: 0 },
+      { view: 'Behind 2 m / 000°', pixels: 112896, before_uncovered_pixels: 2493, before_uncovered_pct: 2.208, after_uncovered_pixels: 304, after_uncovered_pct: 0.269, reduction_pct: 87.8, primary_pixels_changed: 0 },
+      { view: 'Ahead 2 m / 000°', pixels: 112896, before_uncovered_pixels: 2358, before_uncovered_pct: 2.089, after_uncovered_pixels: 3, after_uncovered_pct: 0.003, reduction_pct: 99.9, primary_pixels_changed: 0 },
+      { view: 'Left 2 m / 000°', pixels: 112896, before_uncovered_pixels: 1449, before_uncovered_pct: 1.283, after_uncovered_pixels: 84, after_uncovered_pct: 0.074, reduction_pct: 94.2, primary_pixels_changed: 0 },
+    ],
+  },
+};
+
+function initProofLab(data) {
+  const promptGrid = document.querySelector('#proof-prompt-grid');
+  const detailBox = document.querySelector('#proof-prompt-detail');
+  const detailEyebrow = document.querySelector('#detail-eyebrow');
+  const detailTitle = document.querySelector('#detail-title');
+  const detailPill = document.querySelector('#detail-pill');
+  const detailNote = document.querySelector('#detail-note');
+  const detailLog = document.querySelector('#detail-log');
+
+  if (promptGrid && detailBox) {
+    const cases = data.heldout_cold_generation.cases;
+    const byId = Object.fromEntries(cases.map(c => [c.id, c]));
+
+    const renderPromptDetail = id => {
+      const c = byId[id] || cases[0];
+      const isFail = c.status === 'fail';
+      detailBox.classList.toggle('is-fail', isFail);
+      promptGrid.querySelectorAll('.prompt-card').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.promptId === c.id));
+      });
+      detailEyebrow.textContent = `${c.id.toUpperCase()} · ${c.footprint_state.toUpperCase()} · DERIVED CACHE HITS: 0`;
+      detailTitle.textContent = isFail
+        ? `${c.title} — stopped cleanly at floor-support gate (${c.footprint_state})`
+        : `${c.title} — ${c.first_walkable_seconds.toFixed(2)} s cold to first walkable stereo frame`;
+      detailPill.textContent = isFail
+        ? `No visit launched · RGB-D finished in ${c.rgbd_ready_seconds.toFixed(1)} s`
+        : `10-min emulated WebXR visit: ${c.long_visit_seconds.toFixed(1)} s ✓`;
+      detailNote.textContent = isFail
+        ? c.failure_reason
+        : `Clock scope: ${data.heldout_cold_generation.clock_scope} Thumbnail above is the Apache-2.0 FLUX.2-klein-4B first-picture output from stage 1.`;
+
+      const s = c.stages_seconds;
+      const r = c.clear_floor_rectangle_m;
+      const lines = [
+        `prompt                   : "${c.prompt}"`,
+        `stage_01_text_to_picture : ${s.text_to_picture.toFixed(3).padStart(7)} s  (${c.master_image.generator}, Apache-2.0, seed 20261124)`,
+        `stage_02_panorama        : ${s.panorama.toFixed(3).padStart(7)} s  (1920 x 960 360-deg surround)`,
+        `stage_03_rgbd_fusion     : ${s.rgbd_depth_fusion.toFixed(3).padStart(7)} s  (24-view MoGe-ViT-L depth fit, disagreement ${c.depth_fit_disagreement})`,
+        `stage_04_floor_gate      : ${s.floor_support_gate.toFixed(3).padStart(7)} s  (${c.footprint_state} · clear rect ${r.width} x ${r.depth} m = ${r.area_m2} m2)`,
+      ];
+      if (!isFail) {
+        lines.push(`first_walkable_stereo    : ${c.first_walkable_seconds.toFixed(3).padStart(7)} s  (includes browser load + verified first thumbstick walk)`);
+      } else {
+        lines.push(`visit_gate_verdict       : STOPPED  (required 3.4 x 5.6 m clear room; refused to fake walkable floor)`);
+      }
+      lines.push(`prompt_sha256            : ${c.prompt_sha256}`);
+      lines.push(`master_jpg_sha256        : ${c.master_image.sha256}`);
+      detailLog.textContent = lines.join('\n');
+    };
+
+    promptGrid.querySelectorAll('.prompt-card').forEach(btn => {
+      btn.addEventListener('click', () => renderPromptDetail(btn.dataset.promptId));
+    });
+
+    document.querySelectorAll('[data-prompt-filter]').forEach(filterBtn => {
+      filterBtn.addEventListener('click', () => {
+        const mode = filterBtn.dataset.promptFilter;
+        document.querySelectorAll('[data-prompt-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === filterBtn)));
+        let firstVisible = null;
+        promptGrid.querySelectorAll('.prompt-card').forEach(card => {
+          const show = mode === 'all' || card.dataset.status === mode;
+          card.hidden = !show;
+          if (show && !firstVisible) firstVisible = card.dataset.promptId;
+        });
+        if (firstVisible) renderPromptDetail(firstVisible);
+      });
+    });
+
+    renderPromptDetail('request-1');
+  }
+
+  // Module 2: Interactive ±2m Tear-Fill Comparator
+  const tearRows = document.querySelectorAll('.tear-row');
+  const rigNodes = document.querySelectorAll('.rig-node');
+  const auditView = document.querySelector('#tear-audit-view');
+  const auditBefore = document.querySelector('#tear-audit-before');
+  const auditBeforePx = document.querySelector('#tear-audit-before-px');
+  const auditAfter = document.querySelector('#tear-audit-after');
+  const auditAfterPx = document.querySelector('#tear-audit-after-px');
+  const auditChanged = document.querySelector('#tear-audit-changed');
+  const auditReduction = document.querySelector('#tear-audit-reduction');
+
+  if (tearRows.length && auditView) {
+    const viewMap = Object.fromEntries(data.outdoor_disocclusion_fill.views.map(v => [v.view, v]));
+    const selectTearView = name => {
+      const v = viewMap[name];
+      if (!v) return;
+      const tag = name === 'Left 2 m / 180°' ? ' (WORST PRE-FILL)' : name === 'Behind 2 m / 180°' ? ' (MAX POST-FILL <0.7%)' : '';
+      auditView.textContent = `SELECTED CAMERA · ${name.toUpperCase()}${tag}`;
+      auditBefore.textContent = `${v.before_uncovered_pct.toFixed(3)}%`;
+      auditBeforePx.textContent = `${v.before_uncovered_pixels.toLocaleString()} / ${v.pixels.toLocaleString()} px`;
+      auditAfter.textContent = `${v.after_uncovered_pct.toFixed(3)}%`;
+      auditAfterPx.textContent = `${v.after_uncovered_pixels.toLocaleString()} / ${v.pixels.toLocaleString()} px`;
+      auditChanged.textContent = `${v.primary_pixels_changed} px`;
+      auditReduction.textContent = `${v.reduction_pct.toFixed(1)}% tears closed`;
+
+      tearRows.forEach(row => row.classList.toggle('is-active', row.dataset.view === name));
+      const stationPrefix = name.split(' ')[0];
+      rigNodes.forEach(node => {
+        node.classList.toggle('is-selected', node.dataset.rigView.startsWith(stationPrefix));
+      });
+    };
+
+    tearRows.forEach(row => row.addEventListener('click', () => selectTearView(row.dataset.view)));
+    rigNodes.forEach(node => {
+      node.addEventListener('click', () => selectTearView(node.dataset.rigView));
+      node.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectTearView(node.dataset.rigView);
+        }
+      });
+    });
+    selectTearView('Left 2 m / 180°');
+  }
+}
+
+if (document.querySelector('#proof')) {
+  fetch('evidence/w2w-nov28.json')
+    .then(r => (r.ok ? r.json() : fallbackNov28))
+    .then(initProofLab)
+    .catch(() => initProofLab(fallbackNov28));
+}

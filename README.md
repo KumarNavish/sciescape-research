@@ -10,6 +10,8 @@ Imagine a place, step inside, and learn with a lifelike guide who understands th
 
 **[Explore the visual showcase →](https://kumarnavish.github.io/sciescape-research/)**
 
+**[Inspect the Nov 28 verifiable proof (~100 s worlds & <0.7% outdoor tears) →](https://kumarnavish.github.io/sciescape-research/#proof)**
+
 **[Watch the research film →](https://kumarnavish.github.io/sciescape-research/#film)**
 
 **[Launch the live ZeroGPU 3D lab →](https://huggingface.co/spaces/Navish/sciescape-world-benchmark)**
@@ -29,6 +31,11 @@ The working text-to-panorama pipeline has produced the five archived scenes belo
 | [Desert oasis](assets/oasis.png) | Generated 360° panorama · an open desert landscape |
 
 The public research code also includes a bounded batch-runner example and tests in [`research/`](research/), supporting checkpointing, interrupted-run recovery and time limits for compute-constrained experiments.
+
+### Latest verified milestones (28 November 2026)
+
+- **Cold text → walkable 3D world in ~100 s (`4 / 6` frozen brand-new prompts):** 100.2–108.3 s from literal text request (preinstalled weights, fresh model processes, `derivedCacheHits = 0`) to first observed stereo WebXR frame qualified by a completed 10-minute emulated walk; the 2 failures (`glasshouse: nonplanar-footprint`, `library hall: obstructed-footprint`) were caught cleanly by the automated floor-support gate and are published alongside the 4 passes in [`evidence/w2w-nov28.json`](evidence/w2w-nov28.json).
+- **Outdoor walkthrough tears cut from 5.96% to <0.7% in 11.5 s (`0` primary pixels altered):** Across 20 fixed headset views (`outdoor-1`), an additive `Big-LaMa` (Apache-2.0) + `MoGe` (MIT) fill closed 91.3% of all uncovered tear pixels (`27,250 → 2,382 px`, worst view `5.96% → 0.59%`, all-20 max `0.680%`) with zero primary pixels altered. Indoor floor geometry (`indoor-2`), object grounding (`0/5`), physical Quest 3 walks, and human-listened voice remain open. See [EVIDENCE.md](EVIDENCE.md#nov-28-2026-cold-100-s-walkable-worlds--07-outdoor-tear-fill).
 
 ### The next question
 

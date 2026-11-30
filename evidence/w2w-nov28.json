@@ -1,0 +1,646 @@
+{
+  "schema_version": 1,
+  "verified_date_utc": "2026-11-28",
+  "summary_claims_verified": {
+    "cold_text_to_walkable_3d_world": {
+      "passed": 4,
+      "total_frozen_unseen_prompts": 6,
+      "first_walkable_seconds_range": [
+        100.18,
+        108.33
+      ],
+      "first_walkable_seconds_median": 100.71,
+      "derived_cache_hits": 0,
+      "ten_minute_visits_completed": 4
+    },
+    "outdoor_walkthrough_tear_reduction": {
+      "case": "outdoor-1 (development courtyard)",
+      "views_evaluated": 20,
+      "view_resolution": [
+        448,
+        252
+      ],
+      "worst_view_before_pct": 5.958,
+      "worst_view_before_name": "Left 2 m / 180°",
+      "worst_view_after_pct": 0.68,
+      "worst_view_after_name": "Behind 2 m / 180°",
+      "total_tear_pixels_before": 27250,
+      "total_tear_pixels_after": 2382,
+      "total_tears_closed_pct": 91.3,
+      "primary_pixels_altered": 0,
+      "fill_stage_seconds": 11.538
+    }
+  },
+  "hardware_and_environment": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "browser_renderer": "ANGLE (NVIDIA Corporation, NVIDIA RTX PRO 6000 Blackwell Server Edition/PCIe/SSE2, OpenGL ES 3.2)",
+    "xr_mode": "Emulated stereo Quest WebXR (separate physical Quest 3 gate still open)",
+    "voice_mode": "Mock voice in automated walk harness (human-listened live voice still open)"
+  },
+  "heldout_cold_generation": {
+    "run_id": "w2w-p0-s2-heldout-20261128",
+    "clock_scope": "One VM from literal request to first observed stereo frame, qualified by the first walk. Preinstalled weights and fresh model processes.",
+    "prompt_set": "6 frozen unseen prompts (never tuned on), seed 20261124, derivedCacheHits = 0.",
+    "visit_floor_requirement_m": [
+      3.4,
+      5.6
+    ],
+    "cases": [
+      {
+        "id": "request-1",
+        "index": 1,
+        "title": "Monastery cloister",
+        "prompt": "A sunny monastery cloister with stone arches and a well in the middle.",
+        "prompt_sha256": "981551c1868790204edfcbd2d7b5ff9848d78b26d03399416484756fe9afb23b",
+        "status": "pass",
+        "footprint_state": "supported-footprint",
+        "derived_cache_hits": 0,
+        "first_walkable_seconds": 108.33,
+        "rgbd_ready_seconds": 84.99,
+        "complete_long_visits": 1,
+        "long_visit_seconds": 617.23,
+        "stages_seconds": {
+          "text_to_picture": 14.084,
+          "panorama": 57.901,
+          "rgbd_depth_fusion": 10.927,
+          "floor_support_gate": 2.923,
+          "browser_load_and_first_walk": 22.5
+        },
+        "clear_floor_rectangle_m": {
+          "width": 3.2,
+          "depth": 10.6,
+          "area_m2": 33.92
+        },
+        "supported_cells": 2819,
+        "obstacle_cells": 222,
+        "depth_fit_disagreement": 0.0193,
+        "failure_reason": null,
+        "master_image": {
+          "path": "assets/w2w-nov28/req1-master.jpg",
+          "width": 1024,
+          "height": 704,
+          "bytes": 193568,
+          "sha256": "35349a6f128de360e4803316d6e0d3339e7c1fddc97223a86bd82d9c3e29bd0f",
+          "source_png_sha256": "456839f9a1bf86f1bc7c594da925ddd6a0e8f6087888fe45cdfe90b973d2943f",
+          "generator": "black-forest-labs/FLUX.2-klein-4B",
+          "generator_revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "generator_license": "Apache-2.0",
+          "seed": 20261124,
+          "steps": 4
+        }
+      },
+      {
+        "id": "request-2",
+        "index": 2,
+        "title": "Japanese temple garden",
+        "prompt": "A Japanese temple garden with raked gravel and old pine trees.",
+        "prompt_sha256": "9253fe2bdd504159fb97e2f5bdf91ef9cd1bd858a04d013b99a0a4971e5438dc",
+        "status": "pass",
+        "footprint_state": "supported-footprint",
+        "derived_cache_hits": 0,
+        "first_walkable_seconds": 100.18,
+        "rgbd_ready_seconds": 83.05,
+        "complete_long_visits": 1,
+        "long_visit_seconds": 613.69,
+        "stages_seconds": {
+          "text_to_picture": 13.083,
+          "panorama": 57.272,
+          "rgbd_depth_fusion": 10.229,
+          "floor_support_gate": 2.892,
+          "browser_load_and_first_walk": 16.7
+        },
+        "clear_floor_rectangle_m": {
+          "width": 5.4,
+          "depth": 10.4,
+          "area_m2": 56.16
+        },
+        "supported_cells": 4845,
+        "obstacle_cells": 242,
+        "depth_fit_disagreement": 0.0375,
+        "failure_reason": null,
+        "master_image": {
+          "path": "assets/w2w-nov28/req2-master.jpg",
+          "width": 1024,
+          "height": 704,
+          "bytes": 277104,
+          "sha256": "f154a926051eaf3b97260ffbab1bd170f80d67e1beddb36a6a0b19bfedc68564",
+          "source_png_sha256": "2b15a188b0826bb73cb88200b0713476078e6773375a7bccaf3290a7eb6290d9",
+          "generator": "black-forest-labs/FLUX.2-klein-4B",
+          "generator_revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "generator_license": "Apache-2.0",
+          "seed": 20261124,
+          "steps": 4
+        }
+      },
+      {
+        "id": "request-3",
+        "index": 3,
+        "title": "Mediterranean town square",
+        "prompt": "A small Mediterranean town square with pastel houses and a fountain.",
+        "prompt_sha256": "456afacb440ff8b32251f2ef893df57548e0f2144930ae591568ad384b65fb5c",
+        "status": "pass",
+        "footprint_state": "supported-footprint",
+        "derived_cache_hits": 0,
+        "first_walkable_seconds": 101.18,
+        "rgbd_ready_seconds": 83.81,
+        "complete_long_visits": 1,
+        "long_visit_seconds": 614.15,
+        "stages_seconds": {
+          "text_to_picture": 13.159,
+          "panorama": 57.497,
+          "rgbd_depth_fusion": 10.664,
+          "floor_support_gate": 2.717,
+          "browser_load_and_first_walk": 17.14
+        },
+        "clear_floor_rectangle_m": {
+          "width": 4.6,
+          "depth": 9.4,
+          "area_m2": 43.24
+        },
+        "supported_cells": 2570,
+        "obstacle_cells": 283,
+        "depth_fit_disagreement": 0.0212,
+        "failure_reason": null,
+        "master_image": {
+          "path": "assets/w2w-nov28/req3-master.jpg",
+          "width": 1024,
+          "height": 704,
+          "bytes": 177492,
+          "sha256": "47b3d7b549f2d485fb8940667d9ea50c9fde3db25e482f6f2f1c78af442f9f06",
+          "source_png_sha256": "12109f71c5f967605805ddccbe4cf9a170f4a19832fea76bbd91fefd825f429e",
+          "generator": "black-forest-labs/FLUX.2-klein-4B",
+          "generator_revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "generator_license": "Apache-2.0",
+          "seed": 20261124,
+          "steps": 4
+        }
+      },
+      {
+        "id": "request-4",
+        "index": 4,
+        "title": "Tropical glasshouse",
+        "prompt": "A large glasshouse full of tropical plants with a tiled floor.",
+        "prompt_sha256": "959deacb10f71c682fdb107293af62b48d57bf07605cac1fad538fdcd158bebe",
+        "status": "fail",
+        "footprint_state": "nonplanar-footprint",
+        "derived_cache_hits": 0,
+        "first_walkable_seconds": null,
+        "rgbd_ready_seconds": 83.93,
+        "complete_long_visits": 0,
+        "long_visit_seconds": null,
+        "stages_seconds": {
+          "text_to_picture": 13.088,
+          "panorama": 57.903,
+          "rgbd_depth_fusion": 10.477,
+          "floor_support_gate": 2.706,
+          "browser_load_and_first_walk": null
+        },
+        "clear_floor_rectangle_m": {
+          "width": 2.0,
+          "depth": 14.4,
+          "area_m2": 28.8
+        },
+        "supported_cells": 1698,
+        "obstacle_cells": 865,
+        "depth_fit_disagreement": 0.0467,
+        "failure_reason": "Narrow 2.0 m tiled walkway bounded by overhanging potted tropical foliage; automated floor-support check rejected the non-planar surface rather than fabricating a walkable 3.4 x 5.6 m room.",
+        "master_image": {
+          "path": "assets/w2w-nov28/req4-master.jpg",
+          "width": 1024,
+          "height": 704,
+          "bytes": 265198,
+          "sha256": "7fd04d0974af36bd4a1eabeb988c96d3dd72804e9d0e69ed2ea62130415c3703",
+          "source_png_sha256": "e8d88d369ff7b5eb14cd296f0acfaf22fa606cc721254fae84168e183929030c",
+          "generator": "black-forest-labs/FLUX.2-klein-4B",
+          "generator_revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "generator_license": "Apache-2.0",
+          "seed": 20261124,
+          "steps": 4
+        }
+      },
+      {
+        "id": "request-5",
+        "index": 5,
+        "title": "University library hall",
+        "prompt": "An old university library hall with tall wooden bookcases.",
+        "prompt_sha256": "23189157b6ac4d46513e4bc82c3d9fc6d41cff40ce89ad23a53a7b6ae18b7834",
+        "status": "fail",
+        "footprint_state": "obstructed-footprint",
+        "derived_cache_hits": 0,
+        "first_walkable_seconds": null,
+        "rgbd_ready_seconds": 84.14,
+        "complete_long_visits": 0,
+        "long_visit_seconds": null,
+        "stages_seconds": {
+          "text_to_picture": 13.2,
+          "panorama": 57.7,
+          "rgbd_depth_fusion": 10.799,
+          "floor_support_gate": 2.62,
+          "browser_load_and_first_walk": null
+        },
+        "clear_floor_rectangle_m": {
+          "width": 2.6,
+          "depth": 13.8,
+          "area_m2": 35.88
+        },
+        "supported_cells": 1403,
+        "obstacle_cells": 308,
+        "depth_fit_disagreement": 0.0291,
+        "failure_reason": "Narrow 2.6 m aisle boxed in by tall wooden bookcases on both sides; stepping +/-2 m sideways intersects solid shelving, so the automated floor gate rejected the obstructed footprint.",
+        "master_image": {
+          "path": "assets/w2w-nov28/req5-master.jpg",
+          "width": 1024,
+          "height": 704,
+          "bytes": 192968,
+          "sha256": "bfec4b92be9322b4774ed5207d64ae2039c931e45fc3890d7d0d747420983349",
+          "source_png_sha256": "b94ecf3e3bddde524ffa41f6c6512c86efcddc3cd1393c697f25ed6c39bf8a80",
+          "generator": "black-forest-labs/FLUX.2-klein-4B",
+          "generator_revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "generator_license": "Apache-2.0",
+          "seed": 20261124,
+          "steps": 4
+        }
+      },
+      {
+        "id": "request-6",
+        "index": 6,
+        "title": "Alpine farmyard",
+        "prompt": "An Alpine farmyard with a wooden barn and a stone water trough.",
+        "prompt_sha256": "6410e29c038ce51357a8942a61b4ad174232cff529032d4e779b9c963721798d",
+        "status": "pass",
+        "footprint_state": "supported-footprint",
+        "derived_cache_hits": 0,
+        "first_walkable_seconds": 100.23,
+        "rgbd_ready_seconds": 82.95,
+        "complete_long_visits": 1,
+        "long_visit_seconds": 613.88,
+        "stages_seconds": {
+          "text_to_picture": 13.228,
+          "panorama": 57.284,
+          "rgbd_depth_fusion": 10.091,
+          "floor_support_gate": 2.848,
+          "browser_load_and_first_walk": 16.78
+        },
+        "clear_floor_rectangle_m": {
+          "width": 10.2,
+          "depth": 7.2,
+          "area_m2": 73.44
+        },
+        "supported_cells": 4449,
+        "obstacle_cells": 288,
+        "depth_fit_disagreement": 0.0576,
+        "failure_reason": null,
+        "master_image": {
+          "path": "assets/w2w-nov28/req6-master.jpg",
+          "width": 1024,
+          "height": 704,
+          "bytes": 215229,
+          "sha256": "423b125ef1be405f9cb264caf3d947718d33e078149c8aaa41f5c19cb19f7c10",
+          "source_png_sha256": "b159c6090e7bdd372d11c5df7805eb81254c77e55bd21d27a8d606e17ba0fa74",
+          "generator": "black-forest-labs/FLUX.2-klein-4B",
+          "generator_revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "generator_license": "Apache-2.0",
+          "seed": 20261124,
+          "steps": 4
+        }
+      }
+    ]
+  },
+  "outdoor_disocclusion_fill": {
+    "run_id": "w2w-p1-development-20261128",
+    "case": "outdoor-1",
+    "clock_scope": "Retained development panorama. Stage times are diagnostic.",
+    "fill_stage_seconds": 11.538,
+    "fill_kernel_seconds": 8.735,
+    "survey_poses": 72,
+    "survey_grid_m": [
+      -1.5,
+      0.0,
+      1.5
+    ],
+    "survey_headings_deg": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "lifted_pixels": 141707,
+    "fill_layer_bytes": 12187041,
+    "fill_layer_sha256": "39da8ef7a28877c0abcb20e715f56467610923083cccc1ec5eda2166d599a38b",
+    "border_median_residual_m": 0.792,
+    "long_visit_completed": true,
+    "long_visit_duration_ms": 600984.9,
+    "long_visit_receipt_sha256": "41a125f8ec7868265a029aa67b48b6357cb813d77916a56f549e570856087333",
+    "archived_sheets_sha256": {
+      "primary_before_fill_png": "6d67651cfefc9a6194e9c355770373f7dc71c1096784effc1f9aae4872669558",
+      "after_fill_png": "52f0f1f3a1c9e9d00c3ad36a50e0aa4c8f9e6c1270a4280b09d0f14e30258794",
+      "redistribution_note": "Archived locally for private audit and withheld from worldwide public redistribution because the prototype panorama step used Tencent HY-World 2.0 (Community License Section 5(c) excludes EU, UK, and South Korea). All 6 FLUX.2-klein-4B master images above are Apache-2.0 and redistributed freely."
+    },
+    "views": [
+      {
+        "index": 0,
+        "view": "Entry / 000°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 0,
+        "before_uncovered_pct": 0.0,
+        "after_uncovered_pixels": 0,
+        "after_uncovered_pct": 0.0,
+        "pixels_closed": 0,
+        "reduction_pct": null,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 1,
+        "view": "Entry / 045°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 0,
+        "before_uncovered_pct": 0.0,
+        "after_uncovered_pixels": 0,
+        "after_uncovered_pct": 0.0,
+        "pixels_closed": 0,
+        "reduction_pct": null,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 2,
+        "view": "Entry / 090°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 0,
+        "before_uncovered_pct": 0.0,
+        "after_uncovered_pixels": 0,
+        "after_uncovered_pct": 0.0,
+        "pixels_closed": 0,
+        "reduction_pct": null,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 3,
+        "view": "Entry / 135°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 0,
+        "before_uncovered_pct": 0.0,
+        "after_uncovered_pixels": 0,
+        "after_uncovered_pct": 0.0,
+        "pixels_closed": 0,
+        "reduction_pct": null,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 4,
+        "view": "Entry / 180°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 0,
+        "before_uncovered_pct": 0.0,
+        "after_uncovered_pixels": 0,
+        "after_uncovered_pct": 0.0,
+        "pixels_closed": 0,
+        "reduction_pct": null,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 5,
+        "view": "Entry / 225°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 0,
+        "before_uncovered_pct": 0.0,
+        "after_uncovered_pixels": 0,
+        "after_uncovered_pct": 0.0,
+        "pixels_closed": 0,
+        "reduction_pct": null,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 6,
+        "view": "Entry / 270°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 0,
+        "before_uncovered_pct": 0.0,
+        "after_uncovered_pixels": 0,
+        "after_uncovered_pct": 0.0,
+        "pixels_closed": 0,
+        "reduction_pct": null,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 7,
+        "view": "Entry / 315°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 0,
+        "before_uncovered_pct": 0.0,
+        "after_uncovered_pixels": 0,
+        "after_uncovered_pct": 0.0,
+        "pixels_closed": 0,
+        "reduction_pct": null,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 8,
+        "view": "Right 2 m / 000°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 3827,
+        "before_uncovered_pct": 3.39,
+        "after_uncovered_pixels": 266,
+        "after_uncovered_pct": 0.236,
+        "pixels_closed": 3561,
+        "reduction_pct": 93.0,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 9,
+        "view": "Right 2 m / 180°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 2665,
+        "before_uncovered_pct": 2.361,
+        "after_uncovered_pixels": 273,
+        "after_uncovered_pct": 0.242,
+        "pixels_closed": 2392,
+        "reduction_pct": 89.8,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 10,
+        "view": "Left 2 m / 000°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 1449,
+        "before_uncovered_pct": 1.283,
+        "after_uncovered_pixels": 84,
+        "after_uncovered_pct": 0.074,
+        "pixels_closed": 1365,
+        "reduction_pct": 94.2,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 11,
+        "view": "Left 2 m / 180°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 6726,
+        "before_uncovered_pct": 5.958,
+        "after_uncovered_pixels": 669,
+        "after_uncovered_pct": 0.593,
+        "pixels_closed": 6057,
+        "reduction_pct": 90.1,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 12,
+        "view": "Ahead 2 m / 000°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 2358,
+        "before_uncovered_pct": 2.089,
+        "after_uncovered_pixels": 3,
+        "after_uncovered_pct": 0.003,
+        "pixels_closed": 2355,
+        "reduction_pct": 99.9,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 13,
+        "view": "Ahead 2 m / 180°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 2889,
+        "before_uncovered_pct": 2.559,
+        "after_uncovered_pixels": 15,
+        "after_uncovered_pct": 0.013,
+        "pixels_closed": 2874,
+        "reduction_pct": 99.5,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 14,
+        "view": "Behind 2 m / 000°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 2493,
+        "before_uncovered_pct": 2.208,
+        "after_uncovered_pixels": 304,
+        "after_uncovered_pct": 0.269,
+        "pixels_closed": 2189,
+        "reduction_pct": 87.8,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 15,
+        "view": "Behind 2 m / 180°",
+        "pixels": 112896,
+        "before_uncovered_pixels": 4843,
+        "before_uncovered_pct": 4.29,
+        "after_uncovered_pixels": 768,
+        "after_uncovered_pct": 0.68,
+        "pixels_closed": 4075,
+        "reduction_pct": 84.1,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 16,
+        "view": "Entry / Ahead / 45° down",
+        "pixels": 112896,
+        "before_uncovered_pixels": 0,
+        "before_uncovered_pct": 0.0,
+        "after_uncovered_pixels": 0,
+        "after_uncovered_pct": 0.0,
+        "pixels_closed": 0,
+        "reduction_pct": null,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 17,
+        "view": "Entry / Behind / 45° down",
+        "pixels": 112896,
+        "before_uncovered_pixels": 0,
+        "before_uncovered_pct": 0.0,
+        "after_uncovered_pixels": 0,
+        "after_uncovered_pct": 0.0,
+        "pixels_closed": 0,
+        "reduction_pct": null,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 18,
+        "view": "Entry / Ahead / 25° up",
+        "pixels": 112896,
+        "before_uncovered_pixels": 0,
+        "before_uncovered_pct": 0.0,
+        "after_uncovered_pixels": 0,
+        "after_uncovered_pct": 0.0,
+        "pixels_closed": 0,
+        "reduction_pct": null,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      },
+      {
+        "index": 19,
+        "view": "Entry / Behind / 25° up",
+        "pixels": 112896,
+        "before_uncovered_pixels": 0,
+        "before_uncovered_pct": 0.0,
+        "after_uncovered_pixels": 0,
+        "after_uncovered_pct": 0.0,
+        "pixels_closed": 0,
+        "reduction_pct": null,
+        "primary_pixels_changed": 0,
+        "camera_supported": true
+      }
+    ]
+  },
+  "upstream_models_and_licenses": [
+    {
+      "stage": "Text-to-picture master (published images)",
+      "model": "black-forest-labs/FLUX.2-klein-4B",
+      "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+      "license": "Apache-2.0",
+      "class": "permissive",
+      "outputs_published_worldwide": true
+    },
+    {
+      "stage": "360-degree panorama (prototype stage)",
+      "model": "tencent/HY-World-2.0 (HY-Pano-2.0 adapter on Qwen/Qwen-Image-Edit-2509)",
+      "revision": "d78a16c91c7a56488894a1c8de4f5c7cc28aa8b0",
+      "license": "LicenseRef-Tencent-HY-World-2.0-Community",
+      "class": "territorial-community",
+      "outputs_published_worldwide": false,
+      "note": "Executed on a US GPU by an independent researcher in Switzerland (both inside Territory). Rendered panorama RGB frames are excluded from worldwide public redistribution under Section 5(c) (EU/UK/South Korea exclusion); replacement with permissive Apache-2.0 panoramas is underway."
+    },
+    {
+      "stage": "Multi-view depth fusion",
+      "model": "Ruicheng/moge-vitl",
+      "revision": "ad326bfb61facd6c52b5a825bc1e34d7c97d9672",
+      "license": "MIT",
+      "class": "permissive"
+    },
+    {
+      "stage": "Disocclusion inpainting fill",
+      "model": "Big-LaMa (enesmsahin/simple-lama-inpainting v0.1.0)",
+      "sha256": "7ba7aa7ac37a4d41fdbbeba3a2af7ead18058552997e3a3cd1a3b2210c9e6b4c",
+      "license": "Apache-2.0",
+      "class": "permissive"
+    }
+  ],
+  "honest_scope_and_limits": [
+    "Pre-customers and early prototype: 4 of 6 unseen prompts passed end-to-end (~100-108 s); 2 of 6 failed the automated walkable-floor check (glasshouse: nonplanar-footprint; library hall: obstructed-footprint).",
+    "Cold timing clock starts from literal text request with preinstalled weights and fresh model processes (derivedCacheHits = 0), ending at the first observed stereo frame qualified by a completed walk.",
+    "Outdoor walkthrough tear reduction (5.96% worst view -> 0.68% max across 20 fixed views, 0 primary pixels altered) was measured on the development scene outdoor-1, not yet on a large held-out outdoor set; paired indoor case indoor-2 stopped before fill with state 'no-supported-four-metre-square'.",
+    "Median fill-layer border depth residual on outdoor-1 is 0.79 m, and automated landmark/object binding in the same run scored 0/5 — foreground object grounding and near-object parallax remain active work.",
+    "Automated 10-minute visits ran in emulated stereo Quest WebXR on GPU with mock voice; physical Meta Quest 3 field runs and human-listened live voice conversations remain open."
+  ]
+}
